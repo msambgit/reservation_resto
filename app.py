@@ -278,7 +278,6 @@ def login_admin():
             return "Identifiants incorrects", 403
     return render_template('login_admin.html')
 
-
 def get_all_commandes():
     conn = get_db_connction()
     #conn = sqlite3.connect(DB_PATH)

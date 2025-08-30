@@ -28,7 +28,7 @@
 </head>
 <body>
     <h1>Entrer les informations</h1>
-        <form method="POST" id="menu_form"  enctype="multipart/form-data" class="space-y-4"> <!--onsubmit="alert('Plat ajouté avec succès !')"!-->
+        <form method="POST" action="{{url_for('ajouter_menu')}}" id="menu_form"  enctype="multipart/form-data" class="space-y-4"> <!--onsubmit="alert('Plat ajouté avec succès !')"!-->
             <div>
                 <label class="block mb-1">Nom du plat</label>
                 <input type="text" name="nom" required class="w-full p-2 rounded bg-gray-800 text-white border border-gray-600">
