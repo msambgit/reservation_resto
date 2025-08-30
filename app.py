@@ -333,14 +333,25 @@ def admin():
         # Charger les plats/menu
         cur.execute("SELECT * FROM menu_items")
         menus = cur.fetchall()
-        menus_dicts = [{
-            'id': r[0],
-            'nom': r[1],
-            'description': r[2],
-            'prix': r[3],
-            'image': r[4],
-            'categorie': r[5],
-        } for r in menus]
+
+        def serialize_menu(menu):
+            return {
+                'id': menu.id,
+                'nom': menu.nom,
+                'description': menu.description,
+                'prix': menu.prix,
+                'categorie': menu.categorie,
+                'image_url': url_for('static', filename='uploads/' + menu.image_filename)  # si tu stockes le nom
+            }
+        menus_dicts = [serialize_menu(r) for r in menus]
+        #menus_dicts = [{
+        #    'id': r[0],
+        #    'nom': r[1],
+        #    'description': r[2],
+        #    'prix': r[3],
+        #    'image': r[4],
+        #    'categorie': r[5],
+        #} for r in menus]
         conn.close()
         data = get_all_menu_items()
 
