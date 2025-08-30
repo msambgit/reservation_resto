@@ -1,3 +1,4 @@
+import base64
 from datetime import datetime
 #import sqlite3
 #import oauth
@@ -341,7 +342,7 @@ def admin():
                 'description': menu.description,
                 'prix': menu.prix,
                 'categorie': menu.categorie,
-                'image_url': url_for('static', filename='uploads/' + menu.image_filename)  # si tu stockes le nom
+                'image': 'data:image/png;base64,' + base64.b64encode(menu.image).decode('utf-8') if menu.image else ''
             }
         menus_dicts = [serialize_menu(r) for r in menus]
         #menus_dicts = [{
