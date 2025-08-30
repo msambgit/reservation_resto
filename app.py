@@ -341,7 +341,7 @@ def admin():
                 'nom': menu[1],
                 'description': menu[2],
                 'prix': menu[3],
-                'categorie': menu[4],
+                'categorie': menu[5],
                 'image': (
                     'data:image/png;base64,' + base64.b64encode(menu[4]).decode('utf-8')
                 if menu[4] else ''
