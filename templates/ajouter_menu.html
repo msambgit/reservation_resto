@@ -68,9 +68,9 @@
                 setTimeout(() => e.target.submit(), 800);
             });
 
-            function showConfirmationBanner(message){
-                const banner = getElementById("confiermationBanner");
-                const textBanner = getElementById("bannerText");
+            function ShowConfirmationBanner(message){
+                const banner = document.getElementById("confiermationBanner");
+                const textBanner = document.getElementById("bannerText");
                 if(message) textBanner.textContent = message;
                     banner.classList.add("show");
                     setTimeout(() =>banner.classList.remove("show"), 5000);
