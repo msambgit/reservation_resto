@@ -337,12 +337,12 @@ def admin():
 
         def serialize_menu(menu):
             return {
-                'id': menu.id,
-                'nom': menu.nom,
-                'description': menu.description,
-                'prix': menu.prix,
-                'categorie': menu.categorie,
-                'image': 'data:image/png;base64,' + base64.b64encode(menu.image).decode('utf-8') if menu.image else ''
+                'id': menu[0],
+                'nom': menu[1],
+                'description': menu[2],
+                'prix': menu[3],
+                'categorie': menu[4],
+                'image': 'data:image/png;base64,' + base64.b64encode(menu[4]).decode('utf-8') if menu[4] else ''
             }
         menus_dicts = [serialize_menu(r) for r in menus]
         #menus_dicts = [{
