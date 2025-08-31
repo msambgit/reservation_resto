@@ -314,6 +314,7 @@ def admin():
     commandes = []
     commandes_dicts = []
     menus = []
+    menus_items = []
     menus_dicts = []
     data = None
 
