@@ -47,6 +47,8 @@ login_manager.login_view = "login_user"
 
 @app.template_filter('b64encode')
 def b64encode_filter(data):
+    if isinstance(data, str):
+        return data
     return base64.b64encode(data).decode('utf-8')
 
 class User(UserMixin):
