@@ -43,7 +43,7 @@
         </div>
 
         <!-- Formulaire -->
-        <form method="POST" action="{{ url_for('passer_commande_directe') }}" id="commandeForm" class="space-y-4">
+        <form method="POST" action="{{ url_for('passer_commande_directe', menu_id=menu.id) }}" id="commandeForm" class="space-y-4">
             {% if current_user.is_authenticated %}
             <p class="text-gray-300">Commande au nom de :
                 <strong>{{ current_user.username }}</strong> ({{ current_user.email }})
