@@ -339,33 +339,35 @@ def admin():
         cur.execute("SELECT * FROM menu_items")
         menus = cur.fetchall()
 
-        menu_items_dicts = []
-        def serialize_menu(menus):
-            return {
-                'id': menus[0],
-                'nom': menus[1],
-                'description': menus[2],
-                'prix': menus[3],
-                'categorie': menus[5],
-                'image': (
-                    'data:image/png;base64,' + base64.b64encode(menus[4]).decode('utf-8')
-                if menus[4] else ''
-                )
-            }
-        menus_dicts = [serialize_menu(r) for r in menus]
-        #menus_dicts = [{
-        #    'id': r[0],
-        #    'nom': r[1],
-        #    'description': r[2],
-        #    'prix': r[3],
-        #    'image': r[4],
-        #    'categorie': r[5],
-        #} for r in menus]
+       # menu_items_dicts = []
+#        def serialize_menu(menus):
+#            return {
+#                'id': menus[0],
+#               'nom': menus[1],
+#                'description': menus[2],
+#                'prix': menus[3],
+#                'categorie': menus[5],
+#                'image': (
+#                    'data:image/png;base64,' + base64.b64encode(menus[4]).decode('utf-8')
+#                if menus[4] else ''
+#                )
+#            }
+#        menus_dicts = [serialize_menu(r) for r in menus]
+        menu_items = []
+        for r in menus:
+            menu_items.append({
+                'id': r[0],
+                'nom': r[1],
+                'description': r[2],
+                'prix': r[3],
+                'image': 'data:image/png;base64,' + base64.b64encode(r[4]).decode('utf-8') if r[4] else '',
+                'categorie': r[5]
+            })
         conn.close()
         data = get_all_menu_items()
 
     return render_template('dashboard_admin.html', commandes=commandes, commandes_json=commandes_dicts,
-                           menus=menus_dicts, menus_json=menus_dicts, section=section, data=data)
+                           menu_items=menu_items, menus_json=menus_dicts, section=section, data=data)
 
 @app.route('/admin/search_commandes', methods=['GET'])
 def search_commandes():
