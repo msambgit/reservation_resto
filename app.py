@@ -866,14 +866,15 @@ def afficher_menus():
 
     menu_items = []
     for r in rows:
-        image_url = url_for('static', filename=f'uploads/{r[4]}')
+        image_data = ''
         if r[4]:
+            image_data = base64.b64encode(r[4]).decode('utf-8')
             menu_items.append({
                 'id': r[0],
                 'nom': r[1],
                 'description': r[2],
                 'prix': r[3],
-                'image': image_url
+                'image': image_data
                 })
     categories = ["All", "Déjeuner", "Entrer", "Dinner", "Dessert", "Boisson", "Végétarien"]
 
