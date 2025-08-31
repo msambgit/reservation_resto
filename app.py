@@ -340,16 +340,16 @@ def admin():
         menus = cur.fetchall()
 
         menu_items_dicts = []
-        def serialize_menu(menu):
+        def serialize_menu(menus):
             return {
-                'id': menu[0],
-                'nom': menu[1],
-                'description': menu[2],
-                'prix': menu[3],
-                'categorie': menu[5],
+                'id': menus[0],
+                'nom': menus[1],
+                'description': menus[2],
+                'prix': menus[3],
+                'categorie': menus[5],
                 'image': (
-                    'data:image/png;base64,' + base64.b64encode(menu[4]).decode('utf-8')
-                if menu[4] else ''
+                    'data:image/png;base64,' + base64.b64encode(menus[4]).decode('utf-8')
+                if menus[4] else ''
                 )
             }
         menus_dicts = [serialize_menu(r) for r in menus]
