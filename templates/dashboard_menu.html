@@ -2,12 +2,11 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard - Commandes</title>
+    <title>Dashboard</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='dashboard_admin.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-
 <div class="dashboard">
     <!-- Sidebar -->
     <div class="sidebar">
@@ -43,7 +42,7 @@
                 <a href="/admin/ajouter_menu" id="add-user-btn" class="btn">Ajouter un menu</a>
                 <p id="result-count" style="margin: 10px 0; font-weight: bold;"></p>
 
-                {% if menus %}
+                {% if menu_items %}
                     <!-- Table filtrée -->
                     <table id="filtered-table" style="display:none;">
                         <thead>
@@ -82,14 +81,14 @@
                         </tbody>
                     </table>
                 {% else %}
-                    <p>Aucun résultat pour "{{ f }}"</p>
+                    <p>Aucun résultat pour "{{f}}"</p>
                 {% endif %}
 
                 <script>
                     const initialData = {{ menus_json | default([]) | tojson | safe }};
                 </script>
 
-                {% if menus %}
+                {% if menu_items %}
                     <!-- Table complète -->
                     <table id="full-table">
                         <thead>
@@ -104,7 +103,7 @@
                             </tr>
                         </thead>
                         <tbody id="full-body">
-                            {% for men in menus %}
+                            {% for men in menu_items %}
                             <tr>
                                 <td>{{ men[0] }}</td>
                                 <td>{{ men[1] }}</td>
@@ -128,7 +127,7 @@
                         </tbody>
                     </table>
                 {% else %}
-                    <p>Aucun résultat pour "{{ f }}"</p>
+                    <p>Aucun résultat pour "{{f}}"</p>
                 {% endif %}
             </div>
         </div>
