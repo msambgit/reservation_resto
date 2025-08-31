@@ -495,7 +495,6 @@ def edit_menu(id):
 def logout_admin():
     session.pop('admin', None)
     return redirect('/admin')
-
 #login user
 @app.route('/user')
 def login_user_route():
