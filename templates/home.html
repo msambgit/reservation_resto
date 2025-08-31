@@ -181,12 +181,12 @@
                             <p class="text-gray-400 text-sm mb-4">{{ item.description }}</p>
                             <div class="flex justify-between items-center">
                                 <span class="text-primary font-bold">{{ item.prix }} FCFA</span>
-                                { % if item.id % }
+                                {% if item.id %}
                                     <a href="{{ url_for('passer_commande_directe', menu_id=item.id) }}"
                                        class="text-secondary hover:underline">
                                         Commander
                                     </a>
-                                { % else % }
+                                {% else %}
                                     <div class="w-full h-48 bg-gray-200 flex items-center justify-center">
                                         <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" stroke-width="2"
                                              viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
