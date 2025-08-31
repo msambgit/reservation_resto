@@ -45,6 +45,10 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login_user"
 
+@app.template_filter('b64encode')
+def b64encode_filter(data):
+    return base64.b64encode(data).decode('utf-8')
+
 class User(UserMixin):
     def __init__(self, id, username, email):
         self.id = id

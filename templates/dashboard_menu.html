@@ -64,7 +64,13 @@
                                 <td>{{ men[1] }}</td>
                                 <td>{{ men[2] }}</td>
                                 <td>{{ men[3] }}</td>
-                                <td>{{ men[4] }}</td>
+                                <td>
+                                    {% if men[4] %}
+                                        <img src="data:image/png;base64,{{ men[4] | b64encode }}" alt="Image" style="width:60px; height:auto;">
+                                    {% else %}
+                                        <span style="color:#888;">Aucune image</span>
+                                    {% endif %}
+                                </td>
                                 <td>{{ men[5] }}</td>
                                 <td>{{ men[6] }}</td>
                                 <td>
@@ -104,7 +110,13 @@
                                 <td>{{ men[1] }}</td>
                                 <td>{{ men[2] }}</td>
                                 <td>{{ men[3] }}</td>
-                                <td>{{ men[4] }}</td>
+                                <td>
+                                    {% if men[4] %}
+                                        <img src="data:image/png;base64,{{ men[4] | b64encode }}" alt="Image" style="width:60px; height:auto;">
+                                    {% else %}
+                                        <span style="color:#888;">Aucune image</span>
+                                    {% endif %}
+                                </td>
                                 <td>{{ men[5] }}</td>
                                 <td>{{ men[6] }}</td>
                                 <td>
