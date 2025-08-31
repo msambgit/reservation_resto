@@ -339,6 +339,7 @@ def admin():
         cur.execute("SELECT * FROM menu_items")
         menus = cur.fetchall()
 
+        menu_items_dicts = []
         def serialize_menu(menu):
             return {
                 'id': menu[0],
@@ -364,7 +365,7 @@ def admin():
         data = get_all_menu_items()
 
     return render_template('dashboard_admin.html', commandes=commandes, commandes_json=commandes_dicts,
-                           menus=menus, menus_json=menus_dicts, section=section, data=data)
+                           menus=menus_dicts, menus_json=menus_dicts, section=section, data=data)
 
 @app.route('/admin/search_commandes', methods=['GET'])
 def search_commandes():
