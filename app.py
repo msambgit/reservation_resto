@@ -1,5 +1,5 @@
+import filetype
 import base64
-import imghdr
 from datetime import datetime
 #import sqlite3
 #import oauth
@@ -45,6 +45,10 @@ name='google',
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login_user"
+
+def get_mime_type(image_bytes):
+    kind = filetype.guess(image_bytes)
+    return kind.mime if kind else 'image/png'
 
 @app.template_filter('b64encode')
 def b64encode_filter(data):
@@ -870,10 +874,9 @@ def afficher_menus():
     for r in rows:
         image_data = ''
         if r[4]:
-            mime = imghdr.what(None, h=r[4])
-            mime_type = f'image/{mime}' if mime else 'image/png'
-            image_data = f'data:{mime_type};base64,' + base64.b64encode(r[4]).decode('utf-8')
+            mime_type = get_mime_type(r[4])
             #image_data = base64.b64encode(r[4]).decode('utf-8')
+            image_data = f'data:{mime_type};base64,{base64.b64encode(r[4]).decode("utf-8")}'
             menu_items.append({
                 'id': r[0],
                 'nom': r[1],
