@@ -170,9 +170,9 @@
                 {% for item in menu_items %}
                     <div class="recipe-card glass-card rounded-2xl overflow-hidden shadow-lg">
                         {% if item.image %}
-                       <!-- <img src="data:image/png;base64,{{ item.image | b64encode }}"
-                             alt="{{ item.nom }}" class="w-full h-48 object-cover">!-->
-                        <img src="{{ item.image }}" alt="{{ item.nom }}" class="w-full h-48 object-cover">
+                        <img src="data:image/png;base64,{{ item.image | b64encode }}"
+                             alt="{{ item.nom }}" class="w-full h-48 object-cover">
+                        <!--<img src="{{ item.image }}" alt="{{ item.nom }}" class="w-full h-48 object-cover">!-->
                         {% else %}
                         <img src="{{ url_for('static', filename='default.jpg') }}"
                         alt="Image par défaut" class="w-full h-48 object-cover">
