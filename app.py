@@ -47,8 +47,13 @@ login_manager.init_app(app)
 login_manager.login_view = "login_user"
 
 def get_mime_type(image_bytes):
-    kind = filetype.guess(image_bytes)
-    return kind.mime if kind else 'image/png'
+    if not image_bytes:
+        return 'image/png'
+    try:
+        kind = filetype.guess(bytearray(image_bytes))
+        return kind.mine if kind else 'image/png'
+    except Exception:
+        return 'image/png'
 
 @app.template_filter('b64encode')
 def b64encode_filter(data):
