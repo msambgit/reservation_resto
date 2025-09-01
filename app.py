@@ -1,4 +1,5 @@
 import base64
+import imghdr
 from datetime import datetime
 #import sqlite3
 #import oauth
@@ -869,7 +870,10 @@ def afficher_menus():
     for r in rows:
         image_data = ''
         if r[4]:
-            image_data = base64.b64encode(r[4]).decode('utf-8')
+            mime = imghdr.what(None, h=r[4])
+            mime_type = f'image/{mime}' if mime else 'image/png'
+            image_data = f'data:{mime_type};base64,' + base64.b64encode(r[4]).decode('utf-8')
+            #image_data = base64.b64encode(r[4]).decode('utf-8')
             menu_items.append({
                 'id': r[0],
                 'nom': r[1],
