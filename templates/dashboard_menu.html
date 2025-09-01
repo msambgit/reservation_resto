@@ -65,8 +65,7 @@
                                 <td>{{ men.prix }}</td>
                                 <td>
                                     {% if men.image %}
-                                        <!--<img src="data:image/png;base64,{{ men.image | b64encode }}" alt="Image" style="width:60px; height:auto;">!-->
-                                        <img src="{{ men.image }}" alt="Image" style="width:60px; height:auto;">
+                                        <img src="data:image/png;base64,{{ men.image | b64encode }}" alt="Image" style="width:60px; height:auto;">
                                     {% else %}
                                         <span style="color:#888;">Aucune image</span>
                                     {% endif %}
@@ -111,7 +110,7 @@
                                 <td>{{ men.prix }}</td>
                                 <td>
                                     {% if men.image %}
-                                        <img src="{{ men.image }}" alt="Image" style="width:60px; height:auto;">
+                                    <img src="data:image/png;base64,{{ men.image | b64encode }}" alt="Image" style="width:60px; height:auto;">
                                     {% else %}
                                         <span style="color:#888;">Aucune image</span>
                                     {% endif %}
