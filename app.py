@@ -704,21 +704,18 @@ def ajouter_menu():
         description = request.form['description']
         prix = float(request.form['prix'])
         categorie = request.form['categorie']
-        image_file = request.files['image']
 
-        filename = None
-        if image_file and allowed_file(image_file.filename):
-            filename = secure_filename(image_file.filename)
-            image_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
-            image_file.save(image_path)
-            image_filename = filename
-            #image_bytes = image_file.read()
+        image_data = None
+        if 'image' in request.files:
+            image_file = request.files['image']
+            if image_file and allowed_file(image_file.filename):
+                image_data = image_file.read()
         conn = get_db_connction()
         cur = conn.cursor()
         cur.execute("""
                     INSERT INTO menu_items (nom, description, prix, image, categorie)
                     VALUES (%s, %s, %s, %s, %s)
-                """, (nom, description, prix, image_filename, categorie))
+                """, (nom, description, prix, image_data, categorie))
         conn.commit()
         cur.close()
         conn.close()
