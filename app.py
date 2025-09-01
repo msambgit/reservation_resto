@@ -712,13 +712,13 @@ def ajouter_menu():
             image_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
             image_file.save(image_path)
             image_filename = filename
-            image_bytes = image_file.read()
+            #image_bytes = image_file.read()
         conn = get_db_connction()
         cur = conn.cursor()
         cur.execute("""
                     INSERT INTO menu_items (nom, description, prix, image, categorie)
                     VALUES (%s, %s, %s, %s, %s)
-                """, (nom, description, prix, image_bytes, categorie))
+                """, (nom, description, prix, image_filename, categorie))
         conn.commit()
         cur.close()
         conn.close()
@@ -881,8 +881,8 @@ def afficher_menus():
         image_data = ''
         if r[4]:
             mime_type = get_mime_type(r[4])
-            #image_data = base64.b64encode(r[4]).decode('utf-8')
-            image_data = f'data:{mime_type};base64,{base64.b64encode(r[4]).decode("utf-8")}'
+            image_data = base64.b64encode(r[4]).decode('utf-8')
+            #image_data = f'data:{mime_type};base64,{base64.b64encode(r[4]).decode("utf-8")}'
             menu_items.append({
                 'id': r[0],
                 'nom': r[1],
