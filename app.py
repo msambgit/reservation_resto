@@ -711,14 +711,14 @@ def ajouter_menu():
             filename = secure_filename(image_file.filename)
             image_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
             image_file.save(image_path)
-            image_filename = filename
-            #image_bytes = image_file.read()
+            #image_filename = filename
+            image_bytes = image_file.read()
         conn = get_db_connction()
         cur = conn.cursor()
         cur.execute("""
                     INSERT INTO menu_items (nom, description, prix, image, categorie)
                     VALUES (%s, %s, %s, %s, %s)
-                """, (nom, description, prix, image_filename, categorie))
+                """, (nom, description, prix, image_bytes, categorie))
         conn.commit()
         cur.close()
         conn.close()
