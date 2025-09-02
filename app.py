@@ -720,7 +720,7 @@ def ajouter_menu():
         cur.close()
         conn.close()
 
-        flash("Plat ajouté avec succès !", "success")
+        flash( "success")
         return redirect('/admin/ajouter_menu')
     return render_template('ajouter_menu.html')
 

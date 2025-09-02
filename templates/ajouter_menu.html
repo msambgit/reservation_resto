@@ -62,7 +62,7 @@
             </button>
         </form>
 
-      <!--  <div id="confirmationBanner"
+        <div id="confirmationBanner"
                  class="fixed top-5 right-[-400px] opacity-0 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-3 transition-all duration-500 ease-in-out z-50">
 
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -70,6 +70,21 @@
                           d="M5 13l4 4L19 7" />
                 </svg>
                 <span id="bannerText" class="font-semibold">Plat ajouté avec succès !</span>
-        </div> !-->
+        </div>
+
+        <script>
+            const showBanner = {{ 'true' if 'success' in get_flashed_messages() else 'false' }};
+            if (showBanner) {
+                const banner = document.getElementById('confirmationBanner');
+                banner.style.right = '20px';
+                banner.style.opacity = '1';
+
+                setTimeout(() => {
+                    banner.style.opacity = '0';
+                    banner.style.right = '-400px';
+                }, 3000); // disparaît après 3 secondes
+            }
+        </script>
+
 </body>
 </html>
