@@ -422,7 +422,7 @@ def search_commandes():
         } for r in commandes]
         return jsonify(results)
 
-    return render_template('dashboard_admin.html', commandes=commandes, menus=[], n=n)
+    return render_template('dashboard_commandes.html', commandes=commandes, menus=[], n=n)
 
 @app.route('/admin/search_menus', methods=['GET'])
 def search_menus():
