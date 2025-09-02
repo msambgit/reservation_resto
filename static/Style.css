@@ -57,3 +57,10 @@ body {
 .hero-overlay {
     background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
 }
+
+/* dans Style.css */
+.banner-visible {
+    right: 20px !important;
+    opacity: 1 !important;
+}
+

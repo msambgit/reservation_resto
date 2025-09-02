@@ -71,7 +71,6 @@
                 </svg>
                 <span id="bannerText" class="font-semibold">Plat ajouté avec succès !</span>
         </div>
-
         <script>
             const showBanner = {{ 'true' if 'success' in get_flashed_messages() else 'false' }};
             if (showBanner) {
@@ -84,7 +83,8 @@
                     banner.style.right = '-400px';
                 }, 3000); // disparaît après 3 secondes
             }
+            banner.classList.add('banner-visible');
+            setTimeout(() => banner.classList.remove('banner-visible'), 3000);
         </script>
-
 </body>
 </html>
