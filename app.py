@@ -394,13 +394,13 @@ def search_commandes():
         cur.execute("""
                   SELECT id, prenom, nom, address,tel , total, created_at
                   FROM commandes
-                  WHERE id LIKE %s
-                     OR prenom    LIKE %s
-                     OR nom    LIKE %s
-                     OR address LIKE %s
-                     OR tel LIKE %s
-                     OR total LIKE %s
-                     OR created_at LIKE %s
+                  WHERE CAST(id AS TEXT) ILIKE %s
+                     OR prenom    ILIKE %s
+                     OR nom    ILIKE %s
+                     OR address ILIKE %s
+                     OR tel ILIKE %s
+                     OR CAST(total AS TEXT) ILIKE %s
+                     OR CAST(created_at AS TEXT) ILIKE %s
 
                 """, (like_q, like_q, like_q, like_q, like_q, like_q, like_q))
     else:
@@ -435,12 +435,12 @@ def search_menus():
         cur.execute("""
                   SELECT id, nom, description, prix, image , categorie
                   FROM menu_items
-                  WHERE id    LIKE %s
-                     OR nom    LIKE %s
-                     OR description LIKE %s
-                     OR prix LIKE %s
-                     OR image LIKE %s
-                     OR categorie LIKE %s
+                  WHERE CAST(id AS TEXT) ILIKE %s
+                     OR nom    ILIKE %s
+                     OR description ILIKE %s
+                     OR CAST(prix AS TEXT) ILIKE %s
+                     OR CAST(image AS TEXT) ILIKE %s
+                     OR categorie ILIKE %s
 
                 """, (like_q, like_q, like_q, like_q, like_q, like_q))
     else:
