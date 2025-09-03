@@ -1,3 +1,4 @@
+document.addEventListener("DOMContentLoaded", () => {
 const input = document.getElementById('search-input');
 const tbody = document.getElementById('results-body');
 const fullTable = document.getElementById('full-table');
@@ -81,4 +82,5 @@ input.addEventListener('input', () => {
         console.error("Erreur de recherche :", err);
       });
   }, 300);
+});
 });
