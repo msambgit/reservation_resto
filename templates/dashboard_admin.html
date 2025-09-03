@@ -22,19 +22,19 @@
   </div>
 
 </body>
-  <script>
-    document.querySelectorAll('.sidebar a[data-section]').forEach(link => {
-  link.addEventListener('click', e => {
-    e.preventDefault();
-    const section = e.target.closest('a').dataset.section;
+  <!--<script>!-->
+//    document.querySelectorAll('.sidebar a[data-section]').forEach(link => {
+//  link.addEventListener('click', e => {
+//    e.preventDefault();
+//    const section = e.target.closest('a').dataset.section;
 
-    fetch(`/admin_section/${section}`)
-      .then(res => res.text())
-      .then(html => {
-        document.querySelector('.content').innerHTML = html;
-      });
-  });
-});
-  </script>
-  <script src="{{ url_for('static', filename='script_menu.js') }}"></script>
+//    fetch(`/admin_section/${section}`)
+//      .then(res => res.text())
+//      .then(html => {
+//        document.querySelector('.content').innerHTML = html;
+//      });
+//  });
+//});
+<!--  </script>!-->
+<!--  <script src="{{ url_for('static', filename='script_menu.js') }}"></script>!-->
 </html>

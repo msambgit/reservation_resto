@@ -530,11 +530,11 @@ def login_user_route():
             }
             user = User(id=data["id"], username=data["username"], email="email")
             login_user(user)
+
             return redirect('/home')
         else:
             return "Identifiants incorrects", 403
     return render_template('login_user.html')
-
 @app.route("/register", methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
