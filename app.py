@@ -469,7 +469,7 @@ def search_menus():
         results = [serialize_menu(r) for r in menus]
         return jsonify(results)
 
-    return render_template('dashboard_admin.html', menus=menus, f=f)
+    return render_template('dashboard_menu.html', menus=menus, f=f)
 
 @app.route('/edit_menu/<int:id>', methods=['GET', 'POST'])
 def edit_menu(id):
