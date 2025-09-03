@@ -1,5 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
 const input = document.getElementById('search-input');
+if (!input){
+    console.warn("Champ de recherche introuvable : #search-input");
+    return;
+}
 const tbody = document.getElementById('results-body');
 const fullTable = document.getElementById('full-table');
 const filteredTable = document.getElementById('filtered-table');
