@@ -466,7 +466,18 @@ def search_menus():
 
     if request.args.get('ajax'):
         # Prépare la liste de dicts
-        results = [serialize_menu(r) for r in menus]
+        #results = [serialize_menu(r) for r in menus]
+        results = [
+            {
+                "id": r[0],
+                "nom": r[1],
+                "description": r[2],
+                "prix": r[3],
+                "image": r[4],
+                "categorie": r[5]
+            }
+            for r in menus
+        ]
         return jsonify(results)
 
     return render_template('dashboard_menu.html', menus=menus, f=f)
