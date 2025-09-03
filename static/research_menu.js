@@ -49,6 +49,8 @@ input.addEventListener('input', () => {
   timer = setTimeout(() => {
     const f = input.value.trim();
 
+    console.log("Recherche déclenchée :", f);
+
     if (!f) {
     fetch(`/admin/search_menus?ajax=1`)
         .then(resp => resp.json())
@@ -58,6 +60,7 @@ input.addEventListener('input', () => {
           fullTable.style.display = "table";
           resultCount.textContent = "";
           renderTable(data);
+          console.log("Données reçues :", data);
         })
         .catch(err =>{
             console.error("Erreur de chargement :", err);
@@ -71,6 +74,8 @@ input.addEventListener('input', () => {
         fullTable.style.display = "none";
         filteredTable.style.display = "table";
         renderTable(data);
+        console.log("Données reçues :", data);
+
       })
       .catch(err => {
         console.error("Erreur de recherche :", err);
