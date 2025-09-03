@@ -35,7 +35,10 @@ function renderUsers() {
       <td>${escapeHTML(user.nom)}</td>
       <td>${escapeHTML(user.description)}</td>
       <td>${escapeHTML(user.prix.toString())}</td>
-      <td>${escapeHTML(user.image)}</td>
+      <td>${men.image
+        ? `<img src="${escapeHTML(men.image)}" alt="Image" style="width:60px;height:auto;">`
+        :`<span style="color:#888;">Aucune image</span>`}
+      </td>
       <td>${escapeHTML(user.categorie)}</td>
       <td>
         <button onclick="editUser(${user.id})">Modifier</button>

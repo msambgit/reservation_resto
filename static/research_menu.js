@@ -29,7 +29,10 @@ function renderTable(data) {
       <td>${escapeHTML(men.nom)}</td>
       <td>${escapeHTML(men.description)}</td>
       <td>${escapeHTML(men.prix)}</td>
-      <td>${escapeHTML(men.image)}</td>
+      <td>${men.image
+        ? `<img src="${escapeHTML(men.image)}" alt="Image" style="width:60px;height:auto;">`
+        :`<span style="color:#888;">Aucune image</span>`}
+      </td>
       <td>${escapeHTML(men.categorie)}</td>
       <td>
         <a href="/edit/${escapeHTML(men.id)}" class="button">Modifier</a>
