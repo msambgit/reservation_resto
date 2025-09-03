@@ -17,6 +17,8 @@
               {% include 'dashboard_commandes.html' %}
           {% elif section == 'menu' %}
               {% include 'dashboard_menu.html' %}
+          <script src="{{ url_for('static', filename='research_menu.js') }}"></script>
+
           {% endif %}
       </div>
   </div>
