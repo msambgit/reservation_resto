@@ -50,10 +50,18 @@ input.addEventListener('input', () => {
     const f = input.value.trim();
 
     if (!f) {
-      // Mode initial : recharge toutes les données
-      filteredTable.style.display = "none";
-      fullTable.style.display = "table";
-      resultCount.textContent = "";
+    fetch(`/admin/search_menus?ajax=1`)
+        .then(resp => resp.json())
+        .then({
+          // Mode initial : recharge toutes les données
+          filteredTable.style.display = "none";
+          fullTable.style.display = "table";
+          resultCount.textContent = "";
+          renderTable(data);
+        })
+        .catch(err =>{
+            console.error("Erreur de chargement :", err);
+        });
       return;
     }
 
