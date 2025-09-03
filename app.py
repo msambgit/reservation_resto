@@ -423,6 +423,21 @@ def search_commandes():
         return jsonify(results)
 
     return render_template('dashboard_commandes.html', commandes=commandes, menus=[], n=n)
+def serialize_menu(row):
+    image_data = ''
+    if row[4]:
+        image_bytes = bytes(row[4])
+        mime_type = filetype.guess(image_bytes)
+        mime = mime_type.mime if mime_type else 'image/jpeg'
+        image_data = f"data:{mime};base64,{base64.b64encode(image_bytes).decode('utf-8')}"
+    return {
+        'id': row[0],
+        'nom': row[1],
+        'description': row[2],
+        'prix': row[3],
+        'image': image_data,
+        'categorie': row[5]
+    }
 
 @app.route('/admin/search_menus', methods=['GET'])
 def search_menus():
@@ -451,15 +466,7 @@ def search_menus():
 
     if request.args.get('ajax'):
         # Prépare la liste de dicts
-        results = [{
-            'id': r[0],
-            'nom': r[1],
-            'description': r[2],
-            'prix': r[3],
-            'image': r[4],
-            'categorie': r[5],
-
-        } for r in menus]
+        results = [serialize_menu(r) for r in menus]
         return jsonify(results)
 
     return render_template('dashboard_admin.html', menus=menus, f=f)
