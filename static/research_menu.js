@@ -52,7 +52,7 @@ input.addEventListener('input', () => {
     if (!f) {
     fetch(`/admin/search_menus?ajax=1`)
         .then(resp => resp.json())
-        .then({
+        .then(data => {
           // Mode initial : recharge toutes les données
           filteredTable.style.display = "none";
           fullTable.style.display = "table";
