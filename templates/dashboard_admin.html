@@ -15,10 +15,12 @@
       <div class="content">
           {% if section == 'commandes' %}
               {% include 'dashboard_commandes.html' %}
+              <script src="{{ url_for('static', filename='script_commandes.js') }}"></script>
+              <script src="{{ url_for('static', filename='research_commandes.js') }}"></script>
           {% elif section == 'menu' %}
               {% include 'dashboard_menu.html' %}
-          <script src="{{ url_for('static', filename='research_menu.js') }}"></script>
-
+              <script src="{{ url_for('static', filename='research_menu.js') }}"></script>
+              <script src="{{ url_for('static', filename='script_menu.js') }}"></script>
           {% endif %}
       </div>
   </div>

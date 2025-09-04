@@ -74,7 +74,7 @@ input.addEventListener('input', () => {
     }
 
     fetch(`/admin/search_menus?ajax=1&f=${encodeURIComponent(f)}`)
-      .then(resp => resp.json())
+      .then(resp => resp.json());
       .then(data => {
         fullTable.style.display = "none";
         filteredTable.style.display = "table";
