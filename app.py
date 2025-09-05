@@ -6,7 +6,7 @@ from datetime import datetime
 #from oauthlib.oauth2 import WebApplicationClient
 import psycopg2
 import unicodedata
-from flask_login import LoginManager, login_user, UserMixin,logout_user ,current_user
+from flask_login import LoginManager, login_user, UserMixin, logout_user, current_user
 from flask import Flask, render_template, request, redirect, session, flash, jsonify, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
@@ -768,9 +768,9 @@ def passer_commande():
     cur = conn.cursor()
 
     # 1. Créer la commande principale
-    cur.execute("INSERT INTO commandes (prenom, nom, address, created_at) VALUES (%s, %s, %s, datetime('now'))",
+    cur.execute("INSERT INTO commandes (prenom, nom, address, created_at) VALUES RETURNING id (%s, %s, %s, datetime('now'))",
                 (prenom, nom, address))
-    commande_id = cur.lastrowid
+    commande_id = cur.fetchone()[0]
 
     # 2. Récupérer le prix du menu
     cur.execute("SELECT prix FROM menu_items WHERE id = %s", (menu_id,))
