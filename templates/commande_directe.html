@@ -156,7 +156,7 @@
 
                 doc.save("recu_commande.pdf");
 
-            const showBanner = {{'true' if 'success' in get_flashed_message() else 'false'}};
+            const showBanner = {{'true' if show_banner else 'false'}};
 
             if (showBanner) {
                 const banner = document.getElementById("confirmationBanner");
@@ -174,7 +174,6 @@
             setTimeout(() => e.target.submit(), 800);
             };
         });
-
     </script>
 
 </body>

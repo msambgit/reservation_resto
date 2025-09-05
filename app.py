@@ -9,6 +9,7 @@ import unicodedata
 from flask_login import LoginManager, login_user, UserMixin, logout_user, current_user
 from flask import Flask, render_template, request, redirect, session, flash, jsonify, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
+from flask import get_flashed_messages
 import os
 import random
 from dotenv import load_dotenv
@@ -865,7 +866,10 @@ def passer_commande_directe(menu_id):
     #        flash("Commande enregistrée avec succès !", "success")
     #        return redirect(url_for('afficher_menus'))
 
-    return render_template('commande_directe.html', menu=menu)
+    messages = get_flashed_messages(with_categories=True)
+    show_banner = any(cat == 'success' for cat, _ in messages)
+
+    return render_template('commande_directe.html', menu=menu, show_banner=show_banner)
 
 @app.route('/menu')
 def afficher_menus():
