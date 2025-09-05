@@ -64,3 +64,7 @@ body {
     opacity: 1 !important;
 }
 
+confirmationBanner.show {
+  right: 20px !important;
+  opacity: 1 !important;
+}

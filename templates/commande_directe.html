@@ -94,7 +94,6 @@
         </form>
          <!-- jsPDF -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
     </div>
     <script>
         const prixUnitaire = parseFloat(document.getElementById("prixUnitaire").textContent);
@@ -132,7 +131,7 @@
                 doc.addImage(img, "PNG", 80, 10, 50, 30);
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(16);
-                doc.text(" Restaurant Le Bon Goût", 105, 48, {align: "center"});
+                doc.text(" CoinduFoot", 105, 48, {align: "center"});
 
                 doc.setFontSize(14);
                 doc.text("Reçu de commande", 105, 62, {align: "center"});
