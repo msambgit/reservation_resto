@@ -738,7 +738,7 @@ def ajouter_menu():
         cur.close()
         conn.close()
 
-        flash( "success")
+        flash("success")
         return redirect('/admin/ajouter_menu')
     return render_template('ajouter_menu.html')
 
@@ -832,7 +832,7 @@ def passer_commande_directe(menu_id):
         cur.close()
         conn.close()
 
-        flash("Commande enregistrée avec succès !", "success")
+        flash("success")
         return redirect(url_for('afficher_menus'))
 
     #else:
