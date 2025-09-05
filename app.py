@@ -768,7 +768,7 @@ def passer_commande():
     cur = conn.cursor()
 
     # 1. Créer la commande principale
-    cur.execute("INSERT INTO commandes (prenom, nom, address, created_at) VALUES RETURNING id (%s, %s, %s, datetime('now'))",
+    cur.execute("INSERT INTO commandes (prenom, nom, address, created_at) VALUES (%s, %s, %s, datetime('now')) RETURNING id",
                 (prenom, nom, address))
     commande_id = cur.fetchone()[0]
 
