@@ -768,8 +768,8 @@ def passer_commande():
     cur = conn.cursor()
 
     # 1. Créer la commande principale
-    cur.execute("INSERT INTO commandes (prenom, nom, address, created_at) VALUES (%s, %s, %s, datetime('now')) RETURNING id",
-                (prenom, nom, address))
+    cur.execute("INSERT INTO commandes (prenom, nom, address, created_at) VALUES (%s, %s, %s, %s) RETURNING id",
+                (prenom, nom, address, datetime.utcnow()))
     commande_id = cur.fetchone()[0]
 
     # 2. Récupérer le prix du menu
