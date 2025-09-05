@@ -817,9 +817,9 @@ def passer_commande_directe(menu_id):
         # 1. Créer la commande principale
         cur.execute("""
             INSERT INTO commandes (prenom, nom, address, tel,total, created_at)
-            VALUES (%s, %s, %s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s, %s, %s) RETURNING id
             """, (prenom, nom, adresse, tel, total, datetime.utcnow()))
-        commande_id = cur.lastrowid
+        commande_id = cur.fetchone()[0]
         conn.commit()
 
         # 2. Ajouter l'item de commande
