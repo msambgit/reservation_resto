@@ -95,76 +95,6 @@
          <!-- jsPDF -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     </div>
-    <script>
-        const prixUnitaire = parseFloat(document.getElementById("prixUnitaire").textContent);
-        const quantiteInput = document.getElementById("quantite");
-        const totalPrix = document.getElementById("totalPrix");
-
-        // Fonction de calcul live
-        function updateTotal() {
-            const qte = parseInt(quantiteInput.value) || 1;
-            const total = qte * prixUnitaire;
-            totalPrix.textContent = total.toLocaleString();
-        }
-        quantiteInput.addEventListener("input", updateTotal);
-        updateTotal(); // calcul au chargement
-
-        // Génération PDF à la soumission
-        document.getElementById("commandeForm").addEventListener("submit", function(e) {
-            e.preventDefault();
-            console.log("Formulaire soumis");
-            const { jsPDF } = window.jspdf;
-            const doc = new jsPDF();
-
-
-            const prenom = document.getElementById("prenom").value ;
-            const nom = document.getElementById("nom").value ;
-            const adresse = document.getElementById("address").value;
-            const qte = parseInt(quantiteInput.value) || 1;
-            const total = qte * prixUnitaire;
-            const dateCommande = new Date().toLocaleString();
-
-            const logoUrl = "{{ url_for('static', filename='uploads/coindufoot.png') }}";
-            const img = new Image();
-            img.src = logoUrl;
-            img.onload = function() {
-                doc.addImage(img, "PNG", 80, 10, 50, 30);
-                doc.setFont("helvetica", "bold");
-                doc.setFontSize(16);
-                doc.text(" CoinduFoot", 105, 48, {align: "center"});
-
-                doc.setFontSize(14);
-                doc.text("Reçu de commande", 105, 62, {align: "center"});
-                doc.setFontSize(12);
-                doc.text(`Client : ${prenom} ${nom}`, 20, 80);
-                doc.text(`Adresse : ${adresse}`, 20, 88);
-                doc.text(`Plat : {{ menu.nom }}`, 20, 100);
-                doc.text(`Quantité : ${qte}`, 20, 108);
-                doc.text(`Prix unitaire : ${prixUnitaire.toLocaleString()} FCFA`, 20, 116);
-                doc.text(`Total : ${total.toLocaleString()} FCFA`, 20, 124);
-                doc.text(`Date et heure : ${dateCommande}`, 20, 132);
-
-                doc.save("recu_commande.pdf");
-
-            const showBanner = {{'true' if show_banner else 'false'}};
-
-            if (showBanner) {
-                const banner = document.getElementById("confirmationBanner");
-                banner.style.right = '20px';
-                banner.style.opacity = '1';
-
-                setTimeout(() => {
-                    banner.style.opacity = '0';
-                    banner.style.right = '-400px';
-                }, 3000);
-            }
-            banner.classList.add('banner-visible');
-            setTimeout(() => banner.classList.remove('banner-visible'), 3000);
-
-            setTimeout(() => e.target.submit(), 800);
-            };
-        });
-    </script>
  <!-- Bannière de confirmation -->
     <div id="confirmationBanner"
          class="fixed top-5 right-[-400px] opacity-0 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-3 transition-all duration-500 ease-in-out z-50">
@@ -175,5 +105,75 @@
         </svg>
         <span id="bannerText" class="font-semibold">Commande confirmée avec succès !</span>
     </div>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+
+            const banner = document.getElementById("confirmationBanner");
+            banner.style.right = '20px';
+            banner.style.opacity = '1';
+
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.right = '-400px';
+            }, 3000);
+
+            const prixUnitaire = parseFloat(document.getElementById("prixUnitaire").textContent);
+            const quantiteInput = document.getElementById("quantite");
+            const totalPrix = document.getElementById("totalPrix");
+
+            // Fonction de calcul live
+            function updateTotal() {
+                const qte = parseInt(quantiteInput.value) || 1;
+                const total = qte * prixUnitaire;
+                totalPrix.textContent = total.toLocaleString();
+            }
+            quantiteInput.addEventListener("input", updateTotal);
+            updateTotal(); // calcul au chargement
+
+            // Génération PDF à la soumission
+            document.getElementById("commandeForm").addEventListener("submit", function(e) {
+                e.preventDefault();
+                console.log("Formulaire soumis");
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                const prenom = document.getElementById("prenom").value;
+                const nom = document.getElementById("nom").value;
+                const adresse = document.getElementById("address").value;
+                const qte = parseInt(quantiteInput.value) || 1;
+                const total = qte * prixUnitaire;
+                const dateCommande = new Date().toLocaleString();
+
+                const logoUrl = "{{ url_for('static', filename='uploads/coindufoot.png') }}";
+                const img = new Image();
+                img.src = logoUrl;
+
+                img.onload = function() {
+                    doc.addImage(img, "PNG", 80, 10, 50, 30);
+                    remplirPDF();
+                };
+                img.onerror = remplirPDF;
+
+                function remplirPDF() {
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(16);
+                    doc.text(" CoinduFoot", 105, 48, {align: "center"});
+                    doc.setFontSize(14);
+                    doc.text("Reçu de commande", 105, 62, {align: "center"});
+                    doc.setFontSize(12);
+                    doc.text(`Client : ${prenom} ${nom}`, 20, 80);
+                    doc.text(`Adresse : ${adresse}`, 20, 88);
+                    doc.text(`Plat : {{ menu.nom }}`, 20, 100);
+                    doc.text(`Quantité : ${qte}`, 20, 108);
+                    doc.text(`Prix unitaire : ${prixUnitaire.toLocaleString()} FCFA`, 20, 116);
+                    doc.text(`Total : ${total.toLocaleString()} FCFA`, 20, 124);
+                    doc.text(`Date et heure : ${dateCommande}`, 20, 132);
+
+                    doc.save("recu_commande.pdf");
+                }
+            });
+        });
+    </script>
+
 </body>
 </html>
