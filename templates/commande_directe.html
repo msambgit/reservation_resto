@@ -108,15 +108,18 @@
     <script>
         window.addEventListener('DOMContentLoaded', () => {
 
-            const banner = document.getElementById("confirmationBanner");
-            banner.style.right = '20px';
-            banner.style.opacity = '1';
+            const showBanner = {{ 'true' if show_banner else 'false' }};
+            if (showBanner){
 
-            setTimeout(() => {
-                banner.style.opacity = '0';
-                banner.style.right = '-400px';
-            }, 3000);
+                const banner = document.getElementById("confirmationBanner");
+                banner.style.right = '20px';
+                banner.style.opacity = '1';
 
+                setTimeout(() => {
+                    banner.style.opacity = '0';
+                    banner.style.right = '-400px';
+                }, 3000);
+            }
             const prixUnitaire = parseFloat(document.getElementById("prixUnitaire").textContent);
             const quantiteInput = document.getElementById("quantite");
             const totalPrix = document.getElementById("totalPrix");
