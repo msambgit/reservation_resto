@@ -173,6 +173,7 @@
                     doc.text(`Date et heure : ${dateCommande}`, 20, 132);
 
                     doc.save("recu_commande.pdf");
+                    document.getElementById("commandeForm").submit();
                 }
             });
         });
