@@ -839,7 +839,7 @@ def passer_commande_directe(menu_id):
 
     return render_template('commande_directe.html', menu=menu, show_banner=show_banner)
 
-@app.route('/delete/<int:id>', methods = ['POST'])
+@app.route('/delete/<int:id>', methods = ['GET'])
 def delete_commande(commande_id):
     if 'admin' not in session:
         return redirect('/admin')
