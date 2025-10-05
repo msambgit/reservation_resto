@@ -846,7 +846,11 @@ def delete_commande(id):
     conn = get_db_connction()
     cur = conn.cursor()
 
+    cur.execute("DELETE FROM commande_items WHERE commande_id = %s", (id,))
+    conn.commit()
+
     cur.execute("DELETE FROM commandes WHERE id = %s", (id,))
+    cur.commit()
     cur.close()
     conn.close()
 
