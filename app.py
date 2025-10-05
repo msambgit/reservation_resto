@@ -850,7 +850,7 @@ def delete_commande(id):
     conn.commit()
 
     cur.execute("DELETE FROM commandes WHERE id = %s", (id,))
-    cur.commit()
+    conn.commit()
     cur.close()
     conn.close()
 
