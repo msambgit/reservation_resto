@@ -846,9 +846,10 @@ def delete_commande(id):
     conn = get_db_connction()
     cur = conn.cursor()
 
-    cur.execute("DELETE FROM commandes WHERE id = %s", (id))
+    cur.execute("DELETE FROM commandes WHERE id = %s", (id,))
     cur.close()
     conn.close()
+
 
     return redirect(url_for('admin', section='commandes'))
 
