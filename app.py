@@ -834,40 +834,23 @@ def passer_commande_directe(menu_id):
         flash("success")
         return redirect(url_for('afficher_menus'))
 
-    #else:
-    #    if request.method == 'POST':
-    #        prenom = current_user.username.split(' ')[0]
-    #        print(prenom)
-    #        nom = current_user.username.split(' ')[-1]
-    #        print(nom)
-    #        adresse = request.form['address']
-    #        tel = request.form['tel']
-    #        quantite = int(request.form['quantite'])
-    #        total = quantite * menu['prix']
-
-    #        cur.execute("""
-    #                        INSERT INTO commandes (prenom, nom, address, tel,total, created_at)
-    #                        VALUES (?, ?, ?, ?, ?, ?)
-    #                    """, (prenom, nom, adresse, tel, total, datetime.utcnow()))
-    #        commande_id = cur.lastrowid
-    #        conn.commit()
-
-    #        cur.execute("""
-    #                        INSERT INTO commande_items (commande_id, menu_id, quantite, prix_unitaire)
-    #                        VALUES (?, ?, ?, ?)
-    #                    """, (commande_id, menu['id'], quantite, menu['prix']))
-
-    #        conn.commit()
-    #        cur.close()
-    #        conn.close()
-
-    #        flash("Commande enregistrée avec succès !", "success")
-    #        return redirect(url_for('afficher_menus'))
-
     messages = get_flashed_messages(with_categories=True)
     show_banner = any(cat == 'success' for cat, _ in messages)
 
     return render_template('commande_directe.html', menu=menu, show_banner=show_banner)
+
+@app.route('/delete/<int:id>')
+def delete_commande(commande_id):
+    if 'admin' not in session:
+        return redirect('/admin')
+    conn = get_db_connction()
+    cur = conn.cursor()
+
+    cur.execute("DELETE FROM commandes WHERE id = %s", (commande_id))
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('admin', section='commandes'))
 
 @app.route('/menu')
 def afficher_menus():
