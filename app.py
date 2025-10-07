@@ -857,34 +857,13 @@ def passer_commande_directe(menu_id):
         conn.commit()
         cur.close()
         conn.close()
-
-        # Après cur.close() et conn.close()
-        admin_email = "msamb7775@gmail.com"
-        send_notification_email(
-            to_email=admin_email,
-            subject="Nouvelle commande reçue",
-            body=f"""Bonjour Admin,
-
-        Une nouvelle commande vient d’être enregistrée :
-
-        👤 Client : {prenom} {nom}
-        📍 Adresse : {adresse}
-        📞 Téléphone : {tel}
-        🍽️ Plat : {menu['nom']}
-        🔢 Quantité : {quantite}
-        💰 Total : {total} FCFA
-
-        Connectez-vous au dashboard pour la gérer.
-        """
-        )
-
         flash("Commande confirmée", "success")
         return redirect(url_for('afficher_menus'))
 
     messages = get_flashed_messages(with_categories=True)
-    show_banner = any(cat == 'success' for cat, _ in messages)
+    show_banner = request.method == 'POST' and any(cat == 'success' for cat, _ in messages)
 
-    return render_template('commande_directe.html', menu=menu, show_banner=True)
+    return render_template('commande_directe.html', menu=menu, show_banner=show_banner)
 
 @app.route('/delete/<int:id>', methods = ['GET'])
 def delete_commande(id):
