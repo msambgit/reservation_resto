@@ -157,6 +157,10 @@
                 };
                 img.onerror = remplirPDF;
 
+                function formatMontant(valeur) {
+                    return valeur.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+                    }
+
                 function remplirPDF() {
                     doc.setFont("helvetica", "bold");
                     doc.setFontSize(16);
@@ -168,8 +172,8 @@
                     doc.text(`Adresse : ${adresse}`, 20, 88);
                     doc.text(`Plat : {{ menu.nom }}`, 20, 100);
                     doc.text(`Quantité : ${qte}`, 20, 108);
-                    doc.text(`Prix unitaire : ${prixUnitaire.toLocaleString()} FCFA`, 20, 116);
-                    doc.text(`Total : ${total.toLocaleString()} FCFA`, 20, 124);
+                    doc.text(`Prix unitaire : ${formatMontant(prixUnitaire)} FCFA`, 20, 116);
+                    doc.text(`Total : ${formatMontant(total)} FCFA`, 20, 124);
                     doc.text(`Date et heure : ${dateCommande}`, 20, 132);
 
                     doc.save("recu_commande.pdf");

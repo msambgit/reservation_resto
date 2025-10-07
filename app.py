@@ -848,22 +848,6 @@ def passer_commande_directe(menu_id):
         commande_id = cur.fetchone()[0]
         conn.commit()
 
-        if current_user.is_authenticated:
-            send_notification_email(
-                to_email=current_user.email,
-                subject="Confirmation de commande",
-                body=f"""Bonjour {current_user.username},
-
-        Votre commande pour le plat « {menu['nom']} » a été enregistrée avec succès.
-
-        📍 Adresse : {adresse}
-        🔢 Quantité : {quantite}
-        💰 Total : {total} FCFA
-
-        Nous vous contacterons pour confirmation.
-        """
-            )
-
         # 2. Ajouter l'item de commande
         cur.execute("""
             INSERT INTO commande_items (commande_id, menu_id, quantite, prix_unitaire)
@@ -897,6 +881,7 @@ def passer_commande_directe(menu_id):
         flash("success")
         return redirect(url_for('afficher_menus'))
 
+    flash("Commande confirmée", "success")
     messages = get_flashed_messages(with_categories=True)
     show_banner = any(cat == 'success' for cat, _ in messages)
 
