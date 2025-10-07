@@ -8,8 +8,7 @@ from datetime import datetime
 #from oauthlib.oauth2 import WebApplicationClient
 import psycopg2
 import unicodedata
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
+
 from flask_login import LoginManager, login_user, UserMixin, logout_user, current_user
 from flask import Flask, render_template, request, redirect, session, flash, jsonify, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -487,30 +486,6 @@ def search_menus():
 
     return render_template('dashboard_menu.html', menus=menus, f=f)
 
-def send_notification_email(to_email, subject, body):
-    sender_email = "msamb7775@gmail.com"
-    sender_password = "qjom ohmd vgxu tnto"  # Mot de passe d'application Gmail
-
-    msg = MIMEMultipart()
-    msg['From'] = sender_email
-    msg['To'] = to_email
-    msg['Subject'] = subject
-    msg.attach(MIMEText(body, 'plain'))
-
-    def send():
-        try:
-            with smtplib.SMTP('smtp.gmail.com', 587, timeout=10) as server:
-                server.starttls()
-                server.login(sender_email, sender_password)
-                server.send_message(msg)
-                print("✅ Email envoyé à", to_email)
-        except Exception as e:
-            import traceback
-            print("❌ Erreur d'envoi :", e)
-            traceback.print_exc()
-
-    threading.Thread(target=send).start()
-
 
 @app.route('/edit_menu/<int:id>', methods=['GET', 'POST'])
 def edit_menu(id):
@@ -863,41 +838,6 @@ def passer_commande_directe(menu_id):
                 VALUES (%s, %s, %s, %s)
             """, (commande_id, menu['id'], quantite, menu['prix']))
             conn.commit()
-
-            # --- Envoi des emails (asynchrone) ---
-            #        if user_email:
-                #           send_notification_email(
-                    #                   to_email=user_email,
-                    #                   subject="Confirmation de commande",
-                    #                    body=f"""Bonjour {prenom},
-
-#Votre commande pour le plat « {menu['nom']} » a été enregistrée avec succès.
-
-#📍 Adresse : {adresse}
-#🔢 Quantité : {quantite}
-#💰 Total : {total} FCFA
-
-#Nous vous contacterons pour confirmation.
-#"""
-            #                )
-
-            #            send_notification_email(
-                #                to_email="msamb7775@gmail.com",
-                #                subject="Nouvelle commande reçue",
-                #                body=f"""Bonjour Admin,
-
-#Une nouvelle commande vient d’être enregistrée :
-
-#👤 Client : {prenom} {nom}
-#📍 Adresse : {adresse}
-#📞 Téléphone : {tel}
-#🍽️ Plat : {menu['nom']}
-#🔢 Quantité : {quantite}
-#💰 Total : {total} FCFA
-
-#Connectez-vous au dashboard pour la gérer.
-#"""
-#            )
 
             flash("success")
             return redirect(url_for('afficher_menus'))
