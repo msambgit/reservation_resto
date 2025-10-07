@@ -835,8 +835,8 @@ def passer_commande_directe(menu_id):
             prenom = request.form.get('prenom')
             nom = request.form.get('nom')
 
-        adresse = request.form.get['address']
-        tel = request.form.get['tel']
+        adresse = request.form['address']
+        tel = request.form['tel']
         quantite = int(request.form['quantite'])
         total = quantite * menu['prix']
 
