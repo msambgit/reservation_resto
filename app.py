@@ -858,10 +858,10 @@ def passer_commande_directe(menu_id):
         cur.close()
         conn.close()
         flash("Commande confirmée", "success")
-        return redirect(url_for('afficher_menus'))
+        return redirect(url_for('passer_commande_directe', menu_id=menu_id))
 
     messages = get_flashed_messages(with_categories=True)
-    show_banner = request.method == 'POST' and any(cat == 'success' for cat, _ in messages)
+    show_banner = any(cat == 'success' for cat, _ in messages)
 
     return render_template('commande_directe.html', menu=menu, show_banner=show_banner)
 

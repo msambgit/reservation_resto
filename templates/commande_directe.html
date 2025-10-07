@@ -108,7 +108,7 @@
     <script>
         window.addEventListener('DOMContentLoaded', () => {
 
-            const showBanner = {{ 'true' if show_banner else 'false' }};
+            const showBanner = {{show_banner | tojson }};
             if (showBanner){
 
                 const banner = document.getElementById("confirmationBanner");
