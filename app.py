@@ -884,7 +884,7 @@ def passer_commande_directe(menu_id):
     messages = get_flashed_messages(with_categories=True)
     show_banner = any(cat == 'success' for cat, _ in messages)
 
-    return render_template('commande_directe.html', menu=menu, show_banner=show_banner)
+    return render_template('commande_directe.html', menu=menu, show_banner=True)
 
 @app.route('/delete/<int:id>', methods = ['GET'])
 def delete_commande(id):
