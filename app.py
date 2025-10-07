@@ -878,10 +878,9 @@ def passer_commande_directe(menu_id):
         """
         )
 
-        flash("success")
+        flash("Commande confirmée", "success")
         return redirect(url_for('afficher_menus'))
 
-    flash("Commande confirmée", "success")
     messages = get_flashed_messages(with_categories=True)
     show_banner = any(cat == 'success' for cat, _ in messages)
 
