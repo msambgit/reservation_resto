@@ -176,7 +176,7 @@ def init_db():
     conn.commit()
     cur.execute("SELECT COUNT(*) FROM admins")
     if cur.fetchone()[0] == 0:
-        cur.execute("INSERT INTO admins (username, password) VALUES (%s, %s)", (
+        cur.execute("INSERT INTO admins (username, password,email) VALUES (%s, %s, %s)", (
             "admin",
             generate_password_hash("admin123"),
             "msamb7775@gmail.com"
