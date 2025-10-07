@@ -488,23 +488,25 @@ def search_menus():
 
 def send_notification_email(to_email, subject, body):
     sender_email = "msamb7775@gmail.com"
-    sender_password = "qjom ohmd vgxu tnto"  # Utilise un mot de passe d'application sécurisé
+    sender_password = "qjom ohmd vgxu tnto"  # Mot de passe d'application Gmail
 
     msg = MIMEMultipart()
     msg['From'] = sender_email
     msg['To'] = to_email
     msg['Subject'] = subject
-
     msg.attach(MIMEText(body, 'plain'))
 
-    try:
-        with smtplib.SMTP('smtp.gmail.com', 587) as server:
-            server.starttls()
-            server.login(sender_email, sender_password)
-            server.send_message(msg)
-            print("✅ Email envoyé à", to_email)
-    except Exception as e:
-        print("❌ Erreur d'envoi :", e)
+    def send():
+        try:
+            with smtplib.SMTP('smtp.gmail.com', 587, timeout=10) as server:
+                server.starttls()
+                server.login(sender_email, sender_password)
+                server.send_message(msg)
+                print("✅ Email envoyé à", to_email)
+        except Exception as e:
+            print("❌ Erreur d'envoi :", e)
+
+    threading.Thread(target=send).start()
 
 
 @app.route('/edit_menu/<int:id>', methods=['GET', 'POST'])
@@ -579,6 +581,7 @@ def login_user_route():
         else:
             return "Identifiants incorrects", 403
     return render_template('login_user.html')
+
 @app.route("/register", methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
@@ -812,11 +815,11 @@ def passer_commande():
 
 @app.route('/commander/<int:menu_id>', methods=['GET', 'POST'])
 def passer_commande_directe(menu_id):
-    # --- Récupérer les infos du plat ---
     conn = get_db_connction()
     cur = conn.cursor()
     cur.execute("SELECT id, nom, prix FROM menu_items WHERE id = %s", (menu_id,))
     row = cur.fetchone()
+
     if not row:
         cur.close()
         conn.close()
@@ -824,79 +827,88 @@ def passer_commande_directe(menu_id):
 
     menu = {'id': row[0], 'nom': row[1], 'prix': row[2]}
 
-    #if 'users' not in session:
     if request.method == 'POST':
-        if current_user.is_authenticated:
-            full_name = current_user.username
-            parts = full_name.split(" ")
-            prenom = parts[0]
-            nom = parts[-1] if len(parts) > 1 else ""
-        else:
-            prenom = request.form.get('prenom')
-            nom = request.form.get('nom')
+        try:
+            # --- Récupération des infos utilisateur ---
+            if current_user.is_authenticated:
+                full_name = current_user.username
+                parts = full_name.split(" ")
+                prenom = parts[0]
+                nom = parts[-1] if len(parts) > 1 else ""
+                user_email = current_user.email
+            else:
+                prenom = request.form.get('prenom')
+                nom = request.form.get('nom')
+                user_email = None
 
-        adresse = request.form['address']
-        tel = request.form['tel']
-        quantite = int(request.form['quantite'])
-        total = quantite * menu['prix']
+            adresse = request.form['address']
+            tel = request.form['tel']
+            quantite = int(request.form['quantite'])
+            total = quantite * menu['prix']
 
-        # 1. Créer la commande principale
-        cur.execute("""
-            INSERT INTO commandes (prenom, nom, address, tel,total, created_at)
-            VALUES (%s, %s, %s, %s, %s, %s) RETURNING id
+            # --- Création de la commande ---
+            cur.execute("""
+                INSERT INTO commandes (prenom, nom, address, tel, total, created_at)
+                VALUES (%s, %s, %s, %s, %s, %s) RETURNING id
             """, (prenom, nom, adresse, tel, total, datetime.utcnow()))
-        commande_id = cur.fetchone()[0]
-        conn.commit()
+            commande_id = cur.fetchone()[0]
+            conn.commit()
 
-        if current_user.is_authenticated:
+            # --- Ajout de l'item ---
+            cur.execute("""
+                INSERT INTO commande_items (commande_id, menu_id, quantite, prix_unitaire)
+                VALUES (%s, %s, %s, %s)
+            """, (commande_id, menu['id'], quantite, menu['prix']))
+            conn.commit()
+
+            # --- Envoi des emails (asynchrone) ---
+            if user_email:
+                send_notification_email(
+                    to_email=user_email,
+                    subject="Confirmation de commande",
+                    body=f"""Bonjour {prenom},
+
+Votre commande pour le plat « {menu['nom']} » a été enregistrée avec succès.
+
+📍 Adresse : {adresse}
+🔢 Quantité : {quantite}
+💰 Total : {total} FCFA
+
+Nous vous contacterons pour confirmation.
+"""
+                )
+
             send_notification_email(
-                to_email=current_user.email,
-                subject="Confirmation de commande",
-                body=f"""Bonjour {current_user.username},
+                to_email="msamb7775@gmail.com",
+                subject="Nouvelle commande reçue",
+                body=f"""Bonjour Admin,
 
-        Votre commande pour le plat « {menu['nom']} » a été enregistrée avec succès.
+Une nouvelle commande vient d’être enregistrée :
 
-        📍 Adresse : {adresse}
-        🔢 Quantité : {quantite}
-        💰 Total : {total} FCFA
+👤 Client : {prenom} {nom}
+📍 Adresse : {adresse}
+📞 Téléphone : {tel}
+🍽️ Plat : {menu['nom']}
+🔢 Quantité : {quantite}
+💰 Total : {total} FCFA
 
-        Nous vous contacterons pour confirmation.
-        """
+Connectez-vous au dashboard pour la gérer.
+"""
             )
 
-        # 2. Ajouter l'item de commande
-        cur.execute("""
-            INSERT INTO commande_items (commande_id, menu_id, quantite, prix_unitaire)
-            VALUES (%s, %s, %s, %s)
-            """, (commande_id, menu['id'], quantite, menu['prix']))
+            flash("success")
+            return redirect(url_for('afficher_menus'))
 
-        conn.commit()
-        cur.close()
-        conn.close()
+        except Exception as e:
+            conn.rollback()
+            print("❌ Erreur backend :", e)
+            return "Erreur lors de la commande", 500
 
-        # Après cur.close() et conn.close()
-        admin_email = "msamb7775@gmail.com"
-        send_notification_email(
-            to_email=admin_email,
-            subject="Nouvelle commande reçue",
-            body=f"""Bonjour Admin,
+        finally:
+            cur.close()
+            conn.close()
 
-        Une nouvelle commande vient d’être enregistrée :
-
-        👤 Client : {prenom} {nom}
-        📍 Adresse : {adresse}
-        📞 Téléphone : {tel}
-        🍽️ Plat : {menu['nom']}
-        🔢 Quantité : {quantite}
-        💰 Total : {total} FCFA
-
-        Connectez-vous au dashboard pour la gérer.
-        """
-        )
-
-        flash("success")
-        return redirect(url_for('afficher_menus'))
-
+    # --- Affichage du formulaire ---
     messages = get_flashed_messages(with_categories=True)
     show_banner = any(cat == 'success' for cat, _ in messages)
 
