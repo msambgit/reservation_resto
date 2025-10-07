@@ -1,6 +1,5 @@
 import smtplib
 import threading
-
 import filetype
 import base64
 from datetime import datetime
@@ -866,39 +865,39 @@ def passer_commande_directe(menu_id):
             conn.commit()
 
             # --- Envoi des emails (asynchrone) ---
-            if user_email:
-                send_notification_email(
-                    to_email=user_email,
-                    subject="Confirmation de commande",
-                    body=f"""Bonjour {prenom},
+            #        if user_email:
+                #           send_notification_email(
+                    #                   to_email=user_email,
+                    #                   subject="Confirmation de commande",
+                    #                    body=f"""Bonjour {prenom},
 
-Votre commande pour le plat « {menu['nom']} » a été enregistrée avec succès.
+#Votre commande pour le plat « {menu['nom']} » a été enregistrée avec succès.
 
-📍 Adresse : {adresse}
-🔢 Quantité : {quantite}
-💰 Total : {total} FCFA
+#📍 Adresse : {adresse}
+#🔢 Quantité : {quantite}
+#💰 Total : {total} FCFA
 
-Nous vous contacterons pour confirmation.
-"""
-                )
+#Nous vous contacterons pour confirmation.
+#"""
+            #                )
 
-            send_notification_email(
-                to_email="msamb7775@gmail.com",
-                subject="Nouvelle commande reçue",
-                body=f"""Bonjour Admin,
+            #            send_notification_email(
+                #                to_email="msamb7775@gmail.com",
+                #                subject="Nouvelle commande reçue",
+                #                body=f"""Bonjour Admin,
 
-Une nouvelle commande vient d’être enregistrée :
+#Une nouvelle commande vient d’être enregistrée :
 
-👤 Client : {prenom} {nom}
-📍 Adresse : {adresse}
-📞 Téléphone : {tel}
-🍽️ Plat : {menu['nom']}
-🔢 Quantité : {quantite}
-💰 Total : {total} FCFA
+#👤 Client : {prenom} {nom}
+#📍 Adresse : {adresse}
+#📞 Téléphone : {tel}
+#🍽️ Plat : {menu['nom']}
+#🔢 Quantité : {quantite}
+#💰 Total : {total} FCFA
 
-Connectez-vous au dashboard pour la gérer.
-"""
-            )
+#Connectez-vous au dashboard pour la gérer.
+#"""
+#            )
 
             flash("success")
             return redirect(url_for('afficher_menus'))
