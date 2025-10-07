@@ -98,7 +98,7 @@ def init_db():
                     )
                 ''')
     print("Table super_admins créée")
-    cur.execute("DROP TABLE IF EXISTS admins ")
+    #cur.execute("DROP TABLE IF EXISTS admins ")
     cur.execute('''
                     CREATE TABLE IF NOT EXISTS admins (
                         id SERIAL PRIMARY KEY ,
@@ -506,7 +506,9 @@ def send_notification_email(to_email, subject, body):
                 server.send_message(msg)
                 print("✅ Email envoyé à", to_email)
         except Exception as e:
+            import traceback
             print("❌ Erreur d'envoi :", e)
+            traceback.print_exc()
 
     threading.Thread(target=send).start()
 
