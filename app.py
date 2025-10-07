@@ -96,7 +96,7 @@ def init_db():
                     )
                 ''')
     print("Table super_admins créée")
-    #cur.execute("DROP TABLE IF EXISTS admins ")
+    cur.execute("DROP TABLE IF EXISTS admins ")
     cur.execute('''
                     CREATE TABLE IF NOT EXISTS admins (
                         id SERIAL PRIMARY KEY ,
