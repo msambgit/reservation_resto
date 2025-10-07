@@ -1,3 +1,4 @@
+import smtplib
 import filetype
 import base64
 from datetime import datetime
@@ -6,6 +7,8 @@ from datetime import datetime
 #from oauthlib.oauth2 import WebApplicationClient
 import psycopg2
 import unicodedata
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 from flask_login import LoginManager, login_user, UserMixin, logout_user, current_user
 from flask import Flask, render_template, request, redirect, session, flash, jsonify, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -93,12 +96,13 @@ def init_db():
                     )
                 ''')
     print("Table super_admins créée")
-
+    #cur.execute("DROP TABLE IF EXISTS admins ")
     cur.execute('''
                     CREATE TABLE IF NOT EXISTS admins (
                         id SERIAL PRIMARY KEY ,
                         username TEXT UNIQUE NOT NULL,
                         password TEXT NOT NULL,
+                        email TEXT UNIQUE NOT NULL,
                         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                     )
                 ''')
@@ -174,7 +178,8 @@ def init_db():
     if cur.fetchone()[0] == 0:
         cur.execute("INSERT INTO admins (username, password) VALUES (%s, %s)", (
             "admin",
-            generate_password_hash("admin123")
+            generate_password_hash("admin123"),
+            "msamb7775@gmail.com"
         ))
     conn.commit()
 
@@ -481,6 +486,27 @@ def search_menus():
 
     return render_template('dashboard_menu.html', menus=menus, f=f)
 
+def send_notification_email(to_email, subject, body):
+    sender_email = "msamb7775@gmail.com"
+    sender_password = "qjom ohmd vgxu tnto"  # Utilise un mot de passe d'application sécurisé
+
+    msg = MIMEMultipart()
+    msg['From'] = sender_email
+    msg['To'] = to_email
+    msg['Subject'] = subject
+
+    msg.attach(MIMEText(body, 'plain'))
+
+    try:
+        with smtplib.SMTP('smtp.gmail.com', 587) as server:
+            server.starttls()
+            server.login(sender_email, sender_password)
+            server.send_message(msg)
+            print("✅ Email envoyé à", to_email)
+    except Exception as e:
+        print("❌ Erreur d'envoi :", e)
+
+
 @app.route('/edit_menu/<int:id>', methods=['GET', 'POST'])
 def edit_menu(id):
     if 'admin' not in session:
@@ -525,6 +551,7 @@ def edit_menu(id):
 def logout_admin():
     session.pop('admin', None)
     return redirect('/admin')
+
 #login user
 @app.route('/user')
 def login_user_route():
@@ -808,8 +835,8 @@ def passer_commande_directe(menu_id):
             prenom = request.form.get('prenom')
             nom = request.form.get('nom')
 
-        adresse = request.form['address']
-        tel = request.form['tel']
+        adresse = request.get.form['address']
+        tel = request.get.form['tel']
         quantite = int(request.form['quantite'])
         total = quantite * menu['prix']
 
@@ -821,6 +848,22 @@ def passer_commande_directe(menu_id):
         commande_id = cur.fetchone()[0]
         conn.commit()
 
+        if current_user.is_authenticated:
+            send_notification_email(
+                to_email=current_user.email,
+                subject="Confirmation de commande",
+                body=f"""Bonjour {current_user.username},
+
+        Votre commande pour le plat « {menu['nom']} » a été enregistrée avec succès.
+
+        📍 Adresse : {adresse}
+        🔢 Quantité : {quantite}
+        💰 Total : {total} FCFA
+
+        Nous vous contacterons pour confirmation.
+        """
+            )
+
         # 2. Ajouter l'item de commande
         cur.execute("""
             INSERT INTO commande_items (commande_id, menu_id, quantite, prix_unitaire)
@@ -830,6 +873,26 @@ def passer_commande_directe(menu_id):
         conn.commit()
         cur.close()
         conn.close()
+
+        # Après cur.close() et conn.close()
+        admin_email = "msamb7775@gmail.com"
+        send_notification_email(
+            to_email=admin_email,
+            subject="Nouvelle commande reçue",
+            body=f"""Bonjour Admin,
+
+        Une nouvelle commande vient d’être enregistrée :
+
+        👤 Client : {prenom} {nom}
+        📍 Adresse : {adresse}
+        📞 Téléphone : {tel}
+        🍽️ Plat : {menu['nom']}
+        🔢 Quantité : {quantite}
+        💰 Total : {total} FCFA
+
+        Connectez-vous au dashboard pour la gérer.
+        """
+        )
 
         flash("success")
         return redirect(url_for('afficher_menus'))
