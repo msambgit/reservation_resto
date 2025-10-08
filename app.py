@@ -1,4 +1,5 @@
 import smtplib
+import requests
 import filetype
 import base64
 from datetime import datetime
@@ -486,27 +487,6 @@ def search_menus():
 
     return render_template('dashboard_menu.html', menus=menus, f=f)
 
-def send_notification_email(to_email, subject, body):
-    sender_email = "msamb7775@gmail.com"
-    sender_password = "qjom ohmd vgxu tnto"  # Utilise un mot de passe d'application sécurisé
-
-    msg = MIMEMultipart()
-    msg['From'] = sender_email
-    msg['To'] = to_email
-    msg['Subject'] = subject
-
-    msg.attach(MIMEText(body, 'plain'))
-
-    try:
-        with smtplib.SMTP('smtp.gmail.com', 587) as server:
-            server.starttls()
-            server.login(sender_email, sender_password)
-            server.send_message(msg)
-            print("✅ Email envoyé à", to_email)
-    except Exception as e:
-        print("❌ Erreur d'envoi :", e)
-
-
 @app.route('/edit_menu/<int:id>', methods=['GET', 'POST'])
 def edit_menu(id):
     if 'admin' not in session:
@@ -858,6 +838,15 @@ def passer_commande_directe(menu_id):
         cur.close()
         conn.close()
         flash("Commande confirmée", "success")
+        notifier_make({
+            "client": f"{prenom} {nom}",
+            "plat": menu['nom'],
+            "quantite": quantite,
+            "total": total,
+            "adresse": adresse,
+            "tel": tel,
+            "date": datetime.utcnow().isoformat()
+        })
         return redirect(url_for('passer_commande_directe', menu_id=menu_id))
 
     messages = get_flashed_messages(with_categories=True)
@@ -925,6 +914,14 @@ def afficher_menus():
 
     #return render_template('menus.html', menu_items=menu_items, categorie=categorie or "All")
     return render_template('home.html', menu_items=menu_items, categorie=categorie or "All", categories=categories)
+
+def notifier_make(data):
+    webhook_url = "https://hook.eu2.make.com/54sf9rsmbupawus1lu55uoybfmdnkwyi"  # remplace par ton URL Make
+    try:
+        response = requests.post(webhook_url, json=data, timeout=5)
+        print("✅ Webhook Make envoyé :", response.status_code)
+    except Exception as e:
+        print("❌ Erreur Make :", e)
 
 @app.route('/paiement', methods=['GET', 'POST'])
 def paiement():
