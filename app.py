@@ -847,6 +847,16 @@ def passer_commande_directe(menu_id):
             "tel": tel,
             "date": datetime.utcnow().isoformat()
         })
+        print("📤 Envoi vers Make :", {
+            "client": f"{prenom} {nom}",
+            "plat": menu['nom'],
+            "quantite": quantite,
+            "total": total,
+            "adresse": adresse,
+            "tel": tel,
+            "date": datetime.utcnow().isoformat()
+        })
+
         return redirect(url_for('passer_commande_directe', menu_id=menu_id))
 
     messages = get_flashed_messages(with_categories=True)
