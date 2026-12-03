@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <title>Dashboard - Commandes</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='dashboard_admin.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
 <div class="dashboard">
     <!-- Sidebar -->
@@ -25,6 +27,7 @@
             <div class="header-left">
                 <h1>Commandes</h1>
             </div>
+
             <div class="header-right">
                 <form class="search-bar" action="{{ url_for('search_commandes') }}" method="get">
                     <input id="search-input" type="text" name="n" placeholder="Rechercher..." value="{{ n or '' }}">

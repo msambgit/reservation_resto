@@ -45,6 +45,7 @@ name='google',
         'scope': 'openid email profile'
     }
 )
+
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "login_user"
@@ -286,7 +287,7 @@ def login_admin():
     if request.method == 'POST':
         user = request.form['username']
         pw = request.form['password']
-        conn=get_db_connction()
+        conn= get_db_connction()
         #conn = sqlite3.connect(DB_PATH)
         cur = conn.cursor()
         cur.execute('SELECT password FROM admins WHERE username = %s', (user,))
@@ -428,6 +429,7 @@ def search_commandes():
         return jsonify(results)
 
     return render_template('dashboard_commandes.html', commandes=commandes, menus=[], n=n)
+
 def serialize_menu(row):
     image_data = ''
     if row[4]:
@@ -748,48 +750,6 @@ def ajouter_menu():
         return redirect('/admin/ajouter_menu')
     return render_template('ajouter_menu.html')
 
-@app.route('/form', methods=['GET'])
-def formulaire_commande():
-    conn = get_db_connction()
-    cur = conn.cursor()
-    cur.execute("SELECT id, nom, prix FROM menu_items")
-    rows = cur.fetchall()
-
-    menu_items = [{'id': row[0], 'nom': row[1], 'prix': row[2]} for row in rows]
-
-    cur.close()
-    conn.close()
-    return render_template('commande.html', menu_items=menu_items)
-
-#passer une commande
-@app.route('/commandes', methods=['POST'])
-def passer_commande():
-    prenom = request.form['prenom']
-    nom = request.form['nom']
-    address = request.form['address']
-    menu_id = int(request.form['menu'])
-    quantite = int(request.form['quantite'])
-
-    conn = get_db_connction()
-    cur = conn.cursor()
-
-    # 1. Créer la commande principale
-    cur.execute("INSERT INTO commandes (prenom, nom, address, created_at) VALUES (%s, %s, %s, %s) RETURNING id",
-                (prenom, nom, address, datetime.utcnow()))
-    commande_id = cur.fetchone()[0]
-
-    # 2. Récupérer le prix du menu
-    cur.execute("SELECT prix FROM menu_items WHERE id = %s", (menu_id,))
-    prix = cur.fetchone()[0]
-
-    # 3. Créer l'item de commande
-    cur.execute("INSERT INTO commande_items (commande_id, menu_id, quantite, prix_unitaire) VALUES (%s, %s, %s, %s)",
-                (commande_id, menu_id, quantite, prix))
-
-    conn.commit()
-    conn.close()
-    return render_template('confirmation.html',prenom=prenom, nom=nom, menu_id=menu_id, quantite=quantite, address=address)
-
 @app.route('/commander/<int:menu_id>', methods=['GET', 'POST'])
 def passer_commande_directe(menu_id):
     # --- Récupérer les infos du plat ---
@@ -878,7 +838,6 @@ def delete_commande(id):
     conn.commit()
     cur.close()
     conn.close()
-
 
     return redirect(url_for('admin', section='commandes'))
 
